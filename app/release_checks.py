@@ -3,7 +3,7 @@ import re
 from app import inventory, policies, releases
 from app.domain.contracts import DEMOS
 from app.errors import BusinessError, Conflict
-from app.jsoncodec import digest, integer, object_value
+from app.jsoncodec import digest, integer, load, object_value
 from app.search import validate_examples
 
 
@@ -11,8 +11,9 @@ CHECKSUM = re.compile(r"[0-9a-f]{64}")
 
 
 def _snapshot(db):
-    snapshot = inventory.rows_at_head(db)
-    return [row[2] for row in snapshot], inventory.change_number(db), inventory.snapshot_digest(snapshot)
+    raw = inventory.rows_at_head_raw(db)
+    rows = [load(body) for _, _, body in raw]
+    return rows, inventory.change_number(db), inventory.snapshot_digest(raw)
 
 
 def _draft(actor, generation, revision, policy, snapshot, examples):

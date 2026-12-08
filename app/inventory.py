@@ -60,9 +60,13 @@ def ingest(db, events):
     return {"accepted": accepted, "stale": stale, "duplicates": duplicates}
 
 
-def rows_at_head(db):
-    return [(row["id"], row["sequence"], load(row["body"])) for row in db.execute(
+def rows_at_head_raw(db):
+    return [(row["id"], row["sequence"], row["body"]) for row in db.execute(
         "SELECT id,sequence,body FROM documents WHERE withdrawn=0 ORDER BY id")]
+
+
+def rows_at_head(db):
+    return [(key, sequence, load(body)) for key, sequence, body in rows_at_head_raw(db)]
 
 
 def change_number(db):
@@ -70,4 +74,5 @@ def change_number(db):
 
 
 def snapshot_digest(records):
+    # Bodies are the canonical stored text, so verification never re-parses JSON.
     return digest([[key, sequence, body] for key, sequence, body in records])

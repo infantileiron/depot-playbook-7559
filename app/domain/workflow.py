@@ -17,6 +17,16 @@ def _passage(value):
 
 def apply(command, payload, records, policy, context):
     role = context.get("role")
+    if command == "withdraw-passage":
+        if set(payload) != {"id", "expected_version"}:
+            raise ValueError("撤回须指定段落与预期版次")
+        row = _existing(payload, records)
+        if role not in {"editor", "publisher"} or (row["access"] == "publisher" and role != "publisher"):
+            raise ValueError("当前角色无权撤回该段")
+        # Only this branch-local copy is retracted; other live clauses, including
+        # identical copies from other branches, remain citable.
+        return {"changes": [{"id": row["id"], "withdrawn": True}],
+                "response": {"id": row["id"], "withdrawn": True}}
     if command == "change-access":
         if set(payload) != {"id", "expected_version", "access"}:
             raise ValueError("权限修改须指定段落、预期版次和可见级别")

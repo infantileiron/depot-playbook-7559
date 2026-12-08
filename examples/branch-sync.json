@@ -1,0 +1,18 @@
+{
+  "events": [
+    {
+      "id": "B-101",
+      "sequence": 1,
+      "record": {
+        "topic": "pickup",
+        "title": "到馆取件",
+        "terms": ["pickup", "booking", "取件", "最迟"],
+        "source": "GL-PICKUP",
+        "version": 3,
+        "section": "2.1",
+        "access": "public",
+        "passage": "请在预约起始时间后 10 分钟内到借出柜台。超时后该预约转候补。"
+      }
+    }
+  ]
+}

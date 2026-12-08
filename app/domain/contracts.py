@@ -41,4 +41,5 @@ DEMOS = [
 COMMANDS = {
     "revise-passage": "以预期版本和段号编辑引证段落",
     "change-access": "发布员按预期版本单独更改段落可见范围",
+    "withdraw-passage": "按预期版次撤回一条馆内条款，不影响其他在用条款",
 }

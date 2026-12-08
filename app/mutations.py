@@ -2,7 +2,7 @@ from app.domain import contracts
 from app.domain.contracts import COMMANDS
 from app.domain.workflow import apply
 from app.errors import BusinessError, Conflict
-from app.inventory import change_number, ingest, rows_at_head, snapshot_digest
+from app.inventory import change_number, ingest, rows_at_head, rows_at_head_raw, snapshot_digest
 from app.jsoncodec import dump, object_value, text
 from app.policies import get, stage
 from app.releases import publish, require_generation
@@ -24,7 +24,7 @@ def operate(db, actor, command, payload, expected):
     if current is None:
         raise BusinessError("Publish a catalog before applying operations")
     current_records = rows_at_head(db)
-    if current["high_water"] != change_number(db) or current["checksum"] != snapshot_digest(current_records):
+    if current["high_water"] != change_number(db) or current["checksum"] != snapshot_digest(rows_at_head_raw(db)):
         raise Conflict("A draft differs from the live release. Publish it explicitly before operating.")
     revision = current["revision"]
     policy = get(db, revision)

@@ -1,0 +1,8 @@
+{
+  "command": "withdraw-passage",
+  "payload": {
+    "id": "B-101",
+    "expected_version": 3
+  },
+  "expected_generation": 2
+}

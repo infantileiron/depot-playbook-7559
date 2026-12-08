@@ -6,6 +6,7 @@ TOKENS = re.compile(r"[a-z0-9]+|[\u3400-\u9fff]+")
 EMAIL = re.compile(r"(?i)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}")
 PHONE = re.compile(r"(?<!\d)(?:\+?86[- ]?)?1[3-9]\d[- ]?\d{4}[- ]?\d{4}(?!\d)")
 INTERNAL = re.compile(r"(?i)\binternal:[a-z0-9_-]+")
+MINUTES = re.compile(r"(\d{1,4})\s*\u5206\u949f")
 ROLE_LEVEL = {"viewer": 0, "editor": 1, "publisher": 2}
 ACCESS = {"public": 0, "staff": 1, "publisher": 2}
 TOPIC_TOKENS = {
@@ -64,6 +65,11 @@ def score_rows(rows, tokens, topic, threshold):
         if score >= threshold:
             result.append((score, row, sorted(hits)))
     return sorted(result, key=lambda entry: (-entry[0], -entry[1]["version"], entry[1]["id"]))
+
+
+def retention_minutes(passage):
+    values = [int(value) for value in MINUTES.findall(passage)]
+    return min(values) if values else None
 
 
 def redact(text, redact_contacts):

@@ -116,7 +116,26 @@
         "tests/test_domain.py::PlaybookTests.test_paragraph_visibility_increments_version_only_for_changed_paragraph",
         "tests/test_domain.py::PlaybookTests.test_review_race_and_editor_access",
         "tests/test_domain.py::PlaybookTests.test_redacts_internal_identifier_even_if_contacts_redaction_disabled",
-        "tests/test_domain.py::PlaybookTests.test_query_cannot_impersonate_higher_role"
+        "tests/test_domain.py::PlaybookTests.test_query_cannot_impersonate_higher_role",
+        "tests/test_branches.py::BranchSyncTests.test_latest_query_still_cites_pickup_clause_after_sync",
+        "tests/test_branches.py::BranchSyncTests.test_conflicting_retention_answers_conservatively_without_guarantee",
+        "tests/test_branches.py::BranchSyncTests.test_identical_branch_copy_cites_the_same_section_once",
+        "tests/test_branches.py::BranchSyncTests.test_retraction_hides_text_and_keeps_other_clauses",
+        "tests/test_branches.py::BranchSyncTests.test_retracting_one_identical_copy_keeps_section_citable",
+        "tests/test_branches.py::BranchSyncTests.test_retracting_unique_clause_removes_only_that_text",
+        "tests/test_branches.py::BranchSyncTests.test_withdraw_requires_staff_and_matching_version",
+        "tests/test_branches.py::BranchSyncTests.test_retraction_during_peak_never_leaks_withdrawn_text"
+      ]
+    },
+    {
+      "name": "并发查询性能",
+      "paths": [
+        "app/releases.py",
+        "app/search.py",
+        "app/postings.py"
+      ],
+      "tests": [
+        "tests/test_performance.py::ConcurrencyPerformanceTests.test_p95_latency_under_100ms_with_160_sections_and_8_clients"
       ]
     }
   ],
@@ -156,6 +175,22 @@
     {
       "risk": "游标翻页期间的新变化打乱当前批次复核",
       "test": "tests/test_deltas.py::DeltaTests.test_page_bounds_do_not_move_with_new_writes"
+    },
+    {
+      "risk": "同步重复收录抬高词频，把原条款压到最低分以下而漏答",
+      "test": "tests/test_branches.py::BranchSyncTests.test_latest_query_still_cites_pickup_clause_after_sync"
+    },
+    {
+      "risk": "同版同段多馆原文冲突时把较大保留时间当成保证",
+      "test": "tests/test_branches.py::BranchSyncTests.test_conflicting_retention_answers_conservatively_without_guarantee"
+    },
+    {
+      "risk": "撤回一条后误删他馆相同副本或其余在用条款",
+      "test": "tests/test_branches.py::BranchSyncTests.test_retracting_one_identical_copy_keeps_section_citable"
+    },
+    {
+      "risk": "高峰撤回后新查询仍引用已撤回原文",
+      "test": "tests/test_branches.py::BranchSyncTests.test_retraction_during_peak_never_leaks_withdrawn_text"
     }
   ]
 }
